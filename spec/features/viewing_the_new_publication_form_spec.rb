@@ -33,6 +33,11 @@ RSpec.describe 'viewing the new Publication form', :clean_repo, type: :feature d
     expect(field_labels).to match_array(expected_labels)
   end
 
+  it 'has a single Title input without an option to add another' do
+    expect(page).to have_field('publication[title][]', count: 1)
+    expect(page).not_to have_button(text: /Add another Title/i)
+  end
+
   it 'does not contain the Relationships link when normal user' do
     expect(page).not_to have_link('Relationships', class: 'nav-link')
   end
