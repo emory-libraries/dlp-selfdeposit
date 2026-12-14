@@ -214,6 +214,38 @@
       }
     }
 
+    /* supplemental material - URL plus optional title per link */
+    div.publication_supplemental_links {
+      #supplemental-links-container {
+        margin: 0 1rem;
+        > div:not(:last-child) {
+          border-bottom: 1px dashed $base-slate;
+        }
+        div.nested-fields.row {
+          margin: 0;
+          button.remove {
+            width: auto;
+            padding-left: 0;
+          }
+        }
+        div.col-lg-6 {
+          padding-left: 0;
+          padding-right: 0;
+          > div.form-group {
+            padding: 1rem 1.5rem 1rem 0;
+          }
+          + div.col-lg-6 > div.form-group {
+            padding-left: 1.5rem;
+            padding-right: 0;
+          }
+        }
+      }
+      button.add-supplemental-link {
+        padding-left: 1rem;
+        text-decoration: underline;
+      }
+    }
+
     > div {
       overflow: hidden;
     }

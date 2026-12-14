@@ -1,0 +1,22 @@
+<% uid = SecureRandom.uuid %>
+<div class="supplemental-link nested-fields row">
+  <div class="col-lg-6">
+    <div class="form-group">
+      <label class="control-label" for="supplemental-link-url-<%= uid %>">URL</label>
+      <input type="text" inputmode="url" id="supplemental-link-url-<%= uid %>" class="form-control supplemental-link-url"
+             value="<%= link.url %>" placeholder="https://">
+    </div>
+  </div>
+  <div class="col-lg-6">
+    <div class="form-group">
+      <label class="control-label" for="supplemental-link-title-<%= uid %>">Title (optional)</label>
+      <input type="text" id="supplemental-link-title-<%= uid %>" class="form-control supplemental-link-title"
+             value="<%= link.title %>">
+    </div>
+  </div>
+  <span class="input-group-btn field-controls">
+    <button type="button" class="btn btn-link remove">
+      <span class="controls-remove-text">Remove</span>
+    </button>
+  </span>
+</div>
