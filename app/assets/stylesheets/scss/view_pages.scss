@@ -131,6 +131,11 @@
     ul {
       margin-bottom: 0;
     }
+    ul.tabular {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
   }
 
   .work-show {
