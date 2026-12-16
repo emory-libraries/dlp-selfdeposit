@@ -9,7 +9,7 @@ jobs:
   build:
     docker:
       - image: cimg/ruby:<< parameters.ruby_version >>-browsers
-      - image: fcrepo/fcrepo:6.4.1
+      - image: fcrepo/fcrepo:6.5.1-tomcat9
         environment:
           CATALINA_OPTS: >-
             -Dfcrepo.home=/fcrepo-home -Djava.awt.headless=true -Dfile.encoding=UTF-8
@@ -73,7 +73,7 @@ jobs:
       VALKYRIE_STORAGE_ADAPTER: fedora_storage
     parameters:
       ruby_version:
-        default: "3.2.2"
+        default: "3.3.14"
         type: string
       bundler_version:
         default: "2.5.6"
@@ -127,7 +127,7 @@ jobs:
 
   coverage:
     docker:
-        - image: cimg/ruby:3.4.7
+        - image: cimg/ruby:3.4.13
     working_directory: ~/project
     parallelism: 1
     steps:
