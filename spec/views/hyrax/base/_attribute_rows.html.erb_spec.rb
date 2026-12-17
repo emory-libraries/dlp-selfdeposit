@@ -84,6 +84,24 @@ RSpec.describe "hyrax/base/_attribute_rows.html.erb", type: :view do
     end
   end
 
+  context "with Supplemental Material links" do
+    let(:titled_url) { 'https://example.com/data.csv' }
+    let(:plain_url) { 'http://www.ncbi.nlm.nih.gov/pmc/articles/PMC4863472/bin/NIHMS781177-supplement-Suppl.pdf' }
+
+    before do
+      solr_doc_attributes[:related_datasets_ssim] = ["#{titled_url} Raw survey data", plain_url]
+    end
+
+    it 'uses the title as the link text when one was entered' do
+      expect(page).to have_link('Raw survey data', href: titled_url)
+      expect(page.find_link('Raw survey data')[:target]).to eq('_blank')
+    end
+
+    it 'shows the raw URL as the link text when no title was entered' do
+      expect(page).to have_link(plain_url, href: plain_url)
+    end
+  end
+
   context "user is admin" do
     before { allow(user).to receive(:admin?).and_return(true) }
 

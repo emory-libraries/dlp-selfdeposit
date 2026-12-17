@@ -1,0 +1,83 @@
+<% if !f.object.is_a? ::PublicationForm %>
+  <%= render 'records/edit_fields/default', f: f, key: :related_datasets %>
+<% else %>
+<%# Each row's URL and Title are combined into one `related_datasets` value on submit
+    (see SelfDeposit::SupplementalLink). The visible inputs have no name, so only the
+    combined values are posted. %>
+<%# A legacy value that isn't a URL stays in the URL input, so validation flags it instead of it being dropped. %>
+<% links = Array(f.object.related_datasets).map do |value|
+     link = SelfDeposit::SupplementalLink.parse(value)
+     link.link? ? link : SelfDeposit::SupplementalLink.new(value.to_s.strip, '')
+   end %>
+<% links = [SelfDeposit::SupplementalLink.new('', '')] if links.empty? %>
+<div class="form-group multi_value optional publication_supplemental_links">
+  <label class="control-label"><%= t('simple_form.labels.defaults.related_datasets') %></label>
+  <p class="help-block"><%= t('simple_form.hints.defaults.related_datasets') %></p>
+  <div id="supplemental-links-container">
+    <% links.each do |link| %>
+      <%= render 'records/edit_fields/supplemental_link_fields', link: link %>
+    <% end %>
+  </div>
+  <template id="supplemental-link-template">
+    <%= render 'records/edit_fields/supplemental_link_fields', link: SelfDeposit::SupplementalLink.new('', '') %>
+  </template>
+  <button type="button" class="btn btn-link add add-supplemental-link">
+    <span class="glyphicon glyphicon-plus"></span><span class="controls-add-text">Add another Supplemental Material (URL)</span>
+  </button>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    var container = document.getElementById('supplemental-links-container');
+    var template = document.getElementById('supplemental-link-template');
+    var form = container.closest('form');
+
+    function toggleRemoveButtons() {
+      container.querySelectorAll('.supplemental-link').forEach(function(row, index) {
+        row.querySelector('.remove').style.display = index === 0 ? 'none' : 'inline-block';
+      });
+    }
+
+    document.querySelector('.add-supplemental-link').addEventListener('click', function() {
+      container.appendChild(template.content.cloneNode(true));
+      toggleRemoveButtons();
+    });
+
+    container.addEventListener('click', function(event) {
+      var removeButton = event.target.closest('.remove');
+      if (!removeButton) return;
+      removeButton.closest('.supplemental-link').remove();
+      toggleRemoveButtons();
+    });
+
+    form.addEventListener('submit', function() {
+      form.querySelectorAll('input.supplemental-link-value').forEach(function(input) { input.remove(); });
+      // An empty value first so that removing every link clears the field on update.
+      var values = [''].concat(supplementalLinkValues());
+      values.forEach(function(value) {
+        var hidden = document.createElement('input');
+        hidden.type = 'hidden';
+        hidden.className = 'supplemental-link-value';
+        hidden.name = 'publication[related_datasets][]';
+        hidden.value = value;
+        form.appendChild(hidden);
+      });
+    });
+
+    toggleRemoveButtons();
+  });
+
+  // URL, then a space, then the optional title. The URL is normalized so it never contains whitespace.
+  function supplementalLinkValues() {
+    var values = [];
+    document.querySelectorAll('#supplemental-links-container .supplemental-link').forEach(function(row) {
+      var url = row.querySelector('.supplemental-link-url').value.trim();
+      var title = row.querySelector('.supplemental-link-title').value.replace(/\s+/g, ' ').trim();
+      if (url === '') return;
+      try { url = new URL(url).href; } catch (err) { /* left as typed; validation reports it */ }
+      values.push(title === '' ? url : url + ' ' + title);
+    });
+    return values;
+  }
+</script>
+<% end %>

@@ -340,16 +340,19 @@ function orcidValidation() {
 function relatedDataValidation() {
     console.log("relatedData URL Validation");
 
-    var relatedDatas = document.getElementsByClassName("publication_related_datasets");
     var relatedDataTitle = 'The Supplemental Material field requires a full URL entry (starting with http://, https:// etc)';
+    var relatedDataTitleOnly = 'A Supplemental Material title was entered without a URL. Please add the URL or remove the title.';
+    var rows = document.querySelectorAll("#supplemental-links-container .supplemental-link");
 
-    for (var i = 1; i < relatedDatas.length; i++) {
-        // console.log(relatedDatas);
-        var relatedData = relatedDatas[i].value;
-        // console.log(relatedData);
-        var relatedDataBool = isUrlValid(relatedData);
+    for (var i = 0; i < rows.length; i++) {
+        var relatedData = rows[i].querySelector(".supplemental-link-url").value.trim();
+        var relatedDataLinkTitle = rows[i].querySelector(".supplemental-link-title").value.trim();
 
-        if (relatedData !== "" && !relatedDataBool) {
+        if (relatedData === "" && relatedDataLinkTitle !== "") {
+            validateModal(relatedDataTitleOnly);
+            return false;
+        }
+        if (relatedData !== "" && !isUrlValid(relatedData)) {
             validateModal(relatedDataTitle);
             return false;
         }
