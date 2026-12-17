@@ -1,0 +1,10 @@
+<% if !f.object.is_a? ::PublicationForm %>
+  <%= render 'records/edit_fields/default', f: f, key: :title %>
+<% else %>
+  <%# Publications get one Title input. `title` stays multi-valued in the model, but its values are
+      unordered, so separate subtitle entries could display ahead of the main title. Records saved
+      with several titles show them joined here, so saving the form never drops one. %>
+  <%= f.input :title, as: :string, required: f.object.required?(:title),
+        input_html: { class: 'form-control', name: "#{f.object_name}[title][]",
+                      value: Array(f.object.title).map { |t| t.to_s.strip }.reject(&:empty?).join(': ') } %>
+<% end %>
