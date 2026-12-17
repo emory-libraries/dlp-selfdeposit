@@ -1165,7 +1165,7 @@ GEM
       tilt
     scanf (1.0.0)
     select2-rails (3.5.11)
-    selenium-webdriver (4.54.0)
+    selenium-webdriver (4.55.0)
       base64 (~> 0.2)
       logger (~> 1.4)
       rubyzip (>= 1.2.2, < 4.0)
